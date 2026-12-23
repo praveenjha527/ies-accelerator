@@ -125,6 +125,7 @@ One filled-in ElectricityCredential v1.2 showing every identifier in place:
   "issuer": {
     "id":   "did:web:ies.discom.example",
     "name": "Example State Distribution Company Limited",
+    "licenseNumber": "SERC-DISCOM-2025-007",
     "idRef": {
       "_comment":  "optional — include only when citing a regulator",
       "issuedBy":  "did:web:ies.serc.example",

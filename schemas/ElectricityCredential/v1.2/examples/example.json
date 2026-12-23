@@ -8,6 +8,7 @@
   "issuer": {
     "id": "did:web:example-utility.com",
     "name": "Example Energy Utility",
+    "licenseNumber": "REG-2025-00001",
     "idRef": {"issuedBy": "did:web:exreg.gov", "subjectId": "exreg.gov:AABPC00001"}
   },
   "validFrom": "2025-01-13T10:30:00-05:00",

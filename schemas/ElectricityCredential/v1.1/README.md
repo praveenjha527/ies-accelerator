@@ -133,7 +133,7 @@ Grid topology (feeder, bus, DT) is expressed via `parentResources[]` — referen
   "@context": ["https://www.w3.org/ns/credentials/v2", "https://india-energy-stack.github.io/ies-accelerator/schemas/ElectricityCredential/v1.1/context.jsonld"],
   "id": "urn:uuid:…",
   "type": ["VerifiableCredential", "ElectricityCredential"],
-  "issuer": {"id": "did:web:discom.example", "name": "DISCOM"},
+  "issuer": {"id": "did:web:discom.example", "name": "DISCOM", "licenseNumber": "SERC-DISCOM-2025-001"},
   "validFrom": "2025-01-13T10:30:00+05:30",
   "credentialSubject": {
     "customerProfile": {

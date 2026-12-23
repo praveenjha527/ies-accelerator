@@ -8,6 +8,7 @@
   "issuer": {
     "id": "did:web:ies.discom.example",
     "name": "Example Uttar Pradesh Distribution Company Limited",
+    "licenseNumber": "SERC-DISCOM-2025-007",
     "idRef": {"issuedBy": "did:web:ies.serc.example", "subjectId": "serc.example:DISCOM-REG-0042"}
   },
   "validFrom": "2024-06-01T00:00:00+05:30",

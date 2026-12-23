@@ -9,6 +9,7 @@
   "issuer": {
     "id": "did:web:discom.example",
     "name": "Example Distribution Company",
+    "licenseNumber": "SERC-DISCOM-2025-001",
     "idRef": {"issuedBy": "did:web:serc.example", "subjectId": "serc.example:DISCOM-REG-0042"}
   },
   "validFrom": "2025-03-01T00:00:00+05:30",
