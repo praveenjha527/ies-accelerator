@@ -1,11 +1,14 @@
 # Makefile for India Energy Stack schemas and validations
 
 # Verify python dependencies are available at Makefile parse time
+# (skipped for `make adapter`, which needs only Go)
+ifneq ($(MAKECMDGOALS),adapter)
 ifeq ($(shell python3 -c "import yaml, jsonschema" >/dev/null 2>&1 && echo ok || echo error),error)
   $(error Error: Required Python packages (PyYAML, jsonschema) are missing. Please activate your virtual environment or install them: pip install pyyaml jsonschema)
 endif
+endif
 
-.PHONY: all clean build validate index test external schemas-ies qa jsonld mirror migration navigation negative-fixtures schema-ids template-docx
+.PHONY: all clean build validate index test external schemas-ies qa jsonld mirror migration navigation negative-fixtures schema-ids template-docx adapter
 
 # Local checkout that holds the external schema sources
 # (override: make external SCHEMA_REPO=/path/to/DEG)
@@ -42,6 +45,12 @@ negative-fixtures:
 
 schema-ids:
 	@python3 -X utf8 -B scripts/check_schema_ids.py
+
+# Load every pack and validate every example the way an ONIX adapter does,
+# plus a stricter check of the examples ONIX would not select.
+# Needs Go; fetches schema.nfh.global and other external $refs live.
+adapter:
+	@cd .github/tools/adapter-check && go run . ../../.. baseline.tsv
 
 # Find all directories under schemas/ that contain attributes.yaml, excluding ElectricityCredential
 ALL_SCHEMA_DIRS := $(dir $(shell find schemas -name attributes.yaml))

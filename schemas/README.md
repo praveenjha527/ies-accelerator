@@ -98,6 +98,23 @@ pre-existing context/example failures are explicitly reason-matched and deferred
 under the v0.6 schema freeze. This is evidence that JSON-LD runs; it is not a
 claim of repository-wide JSON-LD conformance.
 
+Adapter compatibility is checked by `.github/tools/adapter-check`, through the
+`adapter-check.yml` workflow or `make adapter` with Go installed. It validates
+every example the way an ONIX adapter's extended schema validation does, with
+the kin-openapi version beckn-onix pins: each object with a string `@context`
+and `@type`, nested ones included, against the component its `@type` names in
+the `attributes.yaml` its `@context` names, every `$ref` followed. ONIX selects
+nothing at the top level of a credential, whose `@context` is an array, or of
+an example with no `@context`; the check validates those against the component
+named after their pack folder, which is stricter than ONIX. A `$ref` that
+names a folder, a pack that does not load, an object the adapter would refuse
+and a failure of the stricter check all fail the check unless they are listed
+in its `baseline.tsv`; a fetch that keeps failing makes the run inconclusive
+instead. It runs on pull requests, on `main` and nightly,
+because packs follow `$ref`s to other sites, such as schema.nfh.global, that
+can change without a change here. It checks only `schemas/*/*/examples`, not
+the JSON in guides and use-case pages.
+
 The reproducible QA environment is installed from `requirements-qaqc.lock`
 with hash verification. `requirements-qaqc.txt` remains the concise, directly
 pinned input used to regenerate that lock.

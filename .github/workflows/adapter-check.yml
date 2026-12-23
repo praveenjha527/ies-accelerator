@@ -1,0 +1,51 @@
+name: Adapter check
+
+# Validates every example in schemas/<Class>/<version>/examples the way an
+# ONIX adapter's extended schema validation does: each object with a string
+# @context and @type, against the component its @type names in the schema its
+# @context names. Top-level objects ONIX would not select are validated
+# against their pack's folder-named component, which is stricter than ONIX
+# (.github/tools/adapter-check). The packs follow $refs to other sites, such
+# as schema.nfh.global, so the check also runs nightly: a change there can
+# break a pack here without any change in this repository. GitHub turns a
+# schedule off after 60 days without activity in the repository.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adapter-check-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  adapter-check:
+    name: Adapter load and example check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .github/tools/adapter-check/go.mod
+          cache-dependency-path: .github/tools/adapter-check/go.sum
+
+      # A finding that is not in baseline.tsv fails the job. LOAD-FAIL,
+      # CONTEXT-FAIL, NO-TYPE and EXAMPLE-FAIL are refusals by ONIX;
+      # STRICT-FAIL is stricter than ONIX; FOLDER-REF, NO-COMPONENT and
+      # EXAMPLE-READ are repository checks. A fetch that fails after retries
+      # makes the run inconclusive (exit 2): rerun it.
+      - name: Load every pack and validate every example as ONIX does
+        working-directory: .github/tools/adapter-check
+        run: go run . "$GITHUB_WORKSPACE" baseline.tsv

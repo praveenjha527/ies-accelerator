@@ -1,0 +1,15 @@
+# Known adapter-check findings, accepted so the check can stay blocking for
+# anything new. One per line, tab-separated; text in a further field is a
+# free-form reason:
+#   FOLDER-REF<TAB><Class>/<version><TAB><$ref URL>
+#   LOAD-FAIL<TAB><Class>/<version>
+#   NO-COMPONENT<TAB><Class>/<version>
+#   CONTEXT-FAIL<TAB><Class>/<version><TAB><example file>:<JSON path>
+#   NO-TYPE<TAB><Class>/<version><TAB><example file>:<JSON path>
+#   EXAMPLE-FAIL<TAB><Class>/<version><TAB><example file>:<JSON path>
+#   STRICT-FAIL<TAB><Class>/<version><TAB><example file>
+#   EXAMPLE-READ<TAB><Class>/<version><TAB><example file>
+# The JSON path starts at $, e.g. example.json:$.credentialSubject.meterData.
+# An example that holds an array lists STRICT-FAIL per object, as
+# <file>[<index>]. A malformed line stops the check. Remove an entry once the
+# check reports it as clean. Empty: every pack loads and every example passes.
